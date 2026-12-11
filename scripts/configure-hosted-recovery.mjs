@@ -12,7 +12,7 @@ const request=async(method,body)=>{
 const subject='怪獸競技場 Monster Arena｜重設密碼';
 const template=readFileSync(new URL('../supabase/templates/recovery.html',import.meta.url),'utf8');
 if(!template.includes('{{ .ConfirmationURL }}'))throw Error('Recovery template missing confirmation URL');
-const redirects=['https://arena.monsterport.com/','https://hub-google.github.io/MonsterArena/'];
+const redirects=['https://arena.monsterport.com/','https://lab-google.github.io/MonsterArena/'];
 const current=await request('GET');
 const existing=(current.uri_allow_list||'').split(',').map(x=>x.trim()).filter(Boolean);
 const allow=[...new Set([...existing,...redirects])].join(',');
